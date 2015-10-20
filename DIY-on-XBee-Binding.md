@@ -14,8 +14,8 @@ _Example to add in openhab.cfg:_
 
 
 # Protocol
-The Protocol is text based to allow simple debugging even without using the XBee (any serial console).
-For the pure sensors, the Arduino has to send lines conaining key=value, e.g from the example item configuration above, a valid example would be:
+The Protocol is text based to allow simple development/debugging the Arduino code even without using the XBee (any serial console will do).
+For the pure sensors, the Arduino has to send lines conaining key=value, e.g from the example item configuration above, a valid message would be:
 
     Temperature=21.3
     MOTION=ON
