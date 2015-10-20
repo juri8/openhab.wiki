@@ -8,10 +8,18 @@ _Example to add in openhab.cfg:_
 
      Number  Living_Temperature      "Temperatur [%.1f °C]"          <temperature>   (GF_Living)     { diyonxbee="<0013A20040B40F18:Temperature" }
      Switch  Living_Motion           "Bewegung [MAP(de.map):%s]"     <present>       (GF_Living,GPresence)   { diyonxbee="<0013A20040B40F18:MOTION" }
+     Color  Living_Stripe      "Living RGB Stripe"          <lights>   (GF_Living)     { diyonxbee="<0013A20040B40F18:Stripe" }
 
 (regard the > and < arrows that define in and out).
 
 
 # Protocol
+The Protocol is text based to allow simple debugging even without using the XBee (any serial console).
+For the pure sensors, the Arduino has to send lines conaining key=value, e.g from the example item configuration above, a valid example would be:
+
+    Temperature=21.3
+    MOTION=ON
+
+For the actors, the Arduino has to send the received command back to the sender, this ensures that the openhab item state is only updated when the command was correctly understood. Currently, RGB led stripes (openhab type Color), switches and Dimmers are supported.
 
 # Sample Arduino Sketch
